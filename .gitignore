@@ -35,5 +35,7 @@ google-services.json
 !README.md
 !LICENSE.md
 
+/dist/
+
 design/
 PROGRESS.md

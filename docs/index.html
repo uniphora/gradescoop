@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GradeScoop | Offline Android GPA tracker</title>
+  <meta name="description" content="GradeScoop is an offline Android GPA companion supported by Project Uniphora. Track CGPA, nested assessments, and What-If scores privately on your phone." />
+  <meta name="author" content="Project Uniphora" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#E6F1EB" />
+  <meta name="color-scheme" content="light" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="canonical" href="https://uniphora.github.io/gradescoop/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GradeScoop" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://uniphora.github.io/gradescoop/" />
+  <meta property="og:title" content="GradeScoop | Offline GPA tracking" />
+  <meta property="og:description" content="Offline Android GPA companion. CGPA, nested assessments, and What-If mode. Data stays on your device." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/uniphora/gradescoop/main/docs/images/banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta property="og:image:alt" content="GradeScoop banner: GPA Tracking made easy" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GradeScoop | Offline GPA tracking" />
+  <meta name="twitter:description" content="Offline Android GPA companion supported by Project Uniphora. Private by design." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/uniphora/gradescoop/main/docs/images/banner.png" />
+
+  <link rel="icon" href="images/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="alternate" hreflang="en" href="https://uniphora.github.io/gradescoop/" />
+  <link rel="alternate" hreflang="x-default" href="https://uniphora.github.io/gradescoop/" />
+  <link rel="preload" as="image" href="images/banner.png" fetchpriority="high" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://uniphora.github.io/gradescoop/#website",
+        "url": "https://uniphora.github.io/gradescoop/",
+        "name": "GradeScoop",
+        "description": "Offline Android GPA companion from Project Uniphora.",
+        "publisher": { "@id": "https://www.uniphora.com/#organization" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://uniphora.github.io/gradescoop/#webpage",
+        "url": "https://uniphora.github.io/gradescoop/",
+        "name": "GradeScoop | Offline Android GPA tracker",
+        "isPartOf": { "@id": "https://uniphora.github.io/gradescoop/#website" },
+        "about": { "@id": "https://uniphora.github.io/gradescoop/#app" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://raw.githubusercontent.com/uniphora/gradescoop/main/docs/images/banner.png",
+          "width": 2400,
+          "height": 1260
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://uniphora.github.io/gradescoop/#app",
+        "name": "GradeScoop",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Android 8.0+",
+        "downloadUrl": "https://github.com/uniphora/gradescoop/releases/latest",
+        "installUrl": "https://uniphora.github.io/gradescoop/?obtainium=1",
+        "softwareVersion": "1.3.7",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://raw.githubusercontent.com/uniphora/gradescoop/main/docs/images/banner.png",
+        "screenshot": "https://raw.githubusercontent.com/uniphora/gradescoop/main/docs/images/screenshots.png",
+        "author": { "@id": "https://www.uniphora.com/#organization" },
+        "publisher": { "@id": "https://www.uniphora.com/#organization" },
+        "url": "https://github.com/uniphora/gradescoop"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.uniphora.com/#organization",
+        "name": "Project Uniphora",
+        "url": "https://www.uniphora.com/",
+        "sameAs": ["https://github.com/uniphora"]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Material 3 light, self-contained (no font/icon CDNs) */
+    :root {
+      --color-primary: #1a5c48;
+      --color-on-primary: #ffffff;
+      --color-primary-container: #c5e9d8;
+      --color-on-primary-container: #002116;
+      --color-secondary-container: #d3e8de;
+      --color-on-secondary-container: #0c1f17;
+      --color-surface: #e6f1eb;
+      --color-on-surface: #171d1a;
+      --color-on-variant: #3f4944;
+      --color-outline: #6f7973;
+      --color-outline-variant: #bfcdc5;
+      --color-lowest: #ffffff;
+      --color-high: #dde9e2;
+      --color-scrim: #000000;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 999px;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --content: 40rem;   /* ~640px reading width */
+      --page: 52rem;      /* ~832px main column */
+      --wide: 44rem;      /* smaller banner max */
+      --gutter: clamp(1.25rem, 4vw, 2rem);
+      --bar-h: 3.5rem;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; color-scheme: light; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .spinner-ring, .spinner-gray { animation: none !important; }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--color-on-surface);
+      background: var(--color-surface);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--color-primary); }
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    .icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-3);
+      top: var(--space-2);
+      z-index: 100;
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      background: var(--color-on-surface);
+      color: var(--color-lowest);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: none; }
+
+    .page {
+      width: min(100% - (var(--gutter) * 2), var(--page));
+      margin-inline: auto;
+    }
+
+    main { flex: 1 0 auto; }
+
+    /* Top bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--bar-h);
+      display: flex;
+      align-items: center;
+      background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+      backdrop-filter: blur(16px);
+    }
+    .top-bar.is-elevated {
+      box-shadow: inset 0 -1px 0 var(--color-outline-variant);
+    }
+    .top-bar .page {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      text-decoration: none;
+      color: var(--color-on-surface);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 1.75rem;
+      height: 1.75rem;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: var(--space-1);
+    }
+    @media (min-width: 720px) {
+      .nav-links { display: flex; align-items: center; }
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-full);
+      color: var(--color-on-variant);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover {
+      background: color-mix(in srgb, var(--color-on-surface) 6%, transparent);
+      color: var(--color-on-surface);
+    }
+
+    .nav-end {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    /* Buttons */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 2.5rem;
+      padding: 0 1.25rem;
+      border: 0;
+      border-radius: var(--radius-full);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: currentColor;
+      opacity: 0;
+      transition: opacity 160ms var(--ease);
+      pointer-events: none;
+    }
+    .btn:hover::before { opacity: 0.08; }
+
+    .btn-filled {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+    .btn-filled:hover { color: var(--color-on-primary); }
+
+    .btn-tonal {
+      background: var(--color-secondary-container);
+      color: var(--color-on-secondary-container);
+    }
+    .btn-tonal:hover { color: var(--color-on-secondary-container); }
+
+    .btn-outlined {
+      background: transparent;
+      color: var(--color-primary);
+      box-shadow: inset 0 0 0 1px var(--color-outline);
+    }
+    .btn-outlined:hover { color: var(--color-primary); }
+
+    .btn-text {
+      background: transparent;
+      color: var(--color-primary);
+      padding-inline: var(--space-3);
+    }
+    .btn-text:hover { color: var(--color-primary); }
+
+    .btn-sm { min-height: 2.25rem; padding-inline: 1rem; }
+
+    .icon-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 0;
+      border-radius: var(--radius-full);
+      background: transparent;
+      color: var(--color-on-variant);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .icon-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: currentColor;
+      opacity: 0;
+    }
+    .icon-btn:hover::before { opacity: 0.08; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: var(--space-4) var(--space-6);
+    }
+
+    .banner {
+      width: min(100% - (var(--gutter) * 2), var(--wide));
+      margin-inline: auto;
+      line-height: 0;
+    }
+    .banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-copy {
+      width: min(100% - (var(--gutter) * 2), var(--content));
+      margin: var(--space-5) auto 0;
+      text-align: center;
+    }
+
+    .hero-copy .eyebrow {
+      margin: 0 0 var(--space-2);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-on-variant);
+    }
+    .hero-copy .eyebrow a {
+      color: inherit;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .hero-copy .eyebrow a:hover { color: var(--color-primary); }
+
+    .hero-copy h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--color-primary);
+    }
+
+    .hero-copy .lede {
+      margin: var(--space-3) auto 0;
+      max-width: 34ch;
+      color: var(--color-on-variant);
+      font-size: 1.0625rem;
+    }
+
+    .hero-copy .actions {
+      justify-content: center;
+      margin-top: var(--space-5);
+    }
+
+    /* Sections */
+    .section {
+      padding-block: var(--space-7);
+    }
+    .section-tight {
+      padding-block: var(--space-5) var(--space-3);
+    }
+
+    .section-head {
+      width: min(100% - (var(--gutter) * 2), var(--content));
+      margin: 0 auto var(--space-5);
+      text-align: center;
+    }
+    .section-head h2 {
+      margin: 0 0 var(--space-2);
+      font-size: 1.375rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      margin: 0 auto;
+      max-width: 42ch;
+      color: var(--color-on-variant);
+    }
+
+    .shots {
+      width: min(100% - (var(--gutter) * 2), var(--page));
+      margin-inline: auto;
+      line-height: 0;
+    }
+    .shots img {
+      width: 100%;
+      height: auto;
+    }
+    .shots-caption {
+      width: min(100% - (var(--gutter) * 2), var(--content));
+      margin: var(--space-3) auto 0;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--color-on-variant);
+    }
+
+    .feature-grid {
+      width: min(100% - (var(--gutter) * 2), var(--page));
+      margin-inline: auto;
+      display: grid;
+      gap: var(--space-3);
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: var(--space-3);
+      align-items: start;
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: var(--color-lowest);
+    }
+    .feature .bubble {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-full);
+      display: grid;
+      place-items: center;
+      background: var(--color-primary-container);
+      color: var(--color-on-primary-container);
+    }
+    .feature h3 {
+      margin: 0 0 var(--space-1);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .feature p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--color-on-variant);
+    }
+
+    .panel {
+      width: min(100% - (var(--gutter) * 2), var(--content));
+      margin-inline: auto;
+      padding: var(--space-5);
+      border-radius: var(--radius-xl);
+    }
+    .panel-primary {
+      background: var(--color-primary-container);
+      color: var(--color-on-primary-container);
+    }
+    .panel-primary h2 { margin: 0 0 var(--space-2); font-size: 1.25rem; font-weight: 650; }
+    .panel-primary p { margin: 0; opacity: 0.9; }
+    .panel-primary ul {
+      list-style: none;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-2);
+    }
+    .panel-primary li {
+      display: flex;
+      gap: var(--space-2);
+      align-items: flex-start;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .panel-primary .icon { color: var(--color-primary); margin-top: 1px; }
+
+    .panel-surface {
+      background: var(--color-lowest);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .panel-surface h2 {
+      margin: 0 0 var(--space-2);
+      font-size: 1.25rem;
+      font-weight: 650;
+    }
+    .panel-surface p {
+      margin: 0 0 var(--space-4);
+      color: var(--color-on-variant);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: auto;
+      padding: var(--space-6) 0 var(--space-7);
+      border-top: 1px solid color-mix(in srgb, var(--color-outline-variant) 75%, transparent);
+    }
+    .footer-inner {
+      width: min(100% - (var(--gutter) * 2), var(--page));
+      margin-inline: auto;
+      display: grid;
+      gap: var(--space-5);
+    }
+    @media (min-width: 720px) {
+      .footer-inner {
+        grid-template-columns: 1.4fr auto;
+        align-items: start;
+      }
+    }
+    .footer-brand {
+      display: flex;
+      gap: var(--space-3);
+      align-items: flex-start;
+    }
+    .footer-brand img {
+      width: 2rem;
+      height: 2rem;
+      object-fit: contain;
+    }
+    .footer-brand strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    .footer-brand p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--color-on-variant);
+      max-width: 32ch;
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+    }
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-full);
+      color: var(--color-on-variant);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .footer-links a:hover { color: var(--color-primary); }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+    .badge-row a {
+      display: inline-block;
+      line-height: 0;
+      border-radius: 6px;
+    }
+    .badge-row img {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+    .badge-row.badge-row-modal {
+      margin-top: var(--space-3);
+      justify-content: center;
+    }
+    .badge-row.badge-row-modal img {
+      height: 32px;
+    }
+
+    .gh-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+    }
+    .gh-inline .gh-mark {
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    .gray-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      white-space: nowrap;
+    }
+    .gray-title img {
+      width: 1.15em;
+      height: 1.15em;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    /* Dialog */
+    dialog:modal {
+      overscroll-behavior: contain;
+      width: min(100% - 2rem, 22rem);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-xl);
+      background: var(--color-lowest);
+      color: var(--color-on-surface);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: color-mix(in srgb, var(--color-scrim) 32%, transparent);
+    }
+    .dialog-body { position: relative; padding: var(--space-5); }
+    .dialog-close { position: absolute; top: var(--space-2); right: var(--space-2); z-index: 1; }
+
+    .dialog-loading {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-4);
+      padding: var(--space-6) var(--space-2) var(--space-2);
+      text-align: center;
+    }
+    .dialog-loading.is-hidden { display: none; }
+
+    .spinner-wrap {
+      position: relative;
+      width: 6.5rem;
+      height: 6.5rem;
+      display: grid;
+      place-items: center;
+    }
+    .spinner-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: transparent;
+      border: 4px solid color-mix(in srgb, var(--color-primary) 16%, transparent);
+      border-top-color: var(--color-primary);
+      border-right-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+      animation: spin 0.85s linear infinite;
+    }
+    .spinner-gray {
+      width: 3rem;
+      height: 3rem;
+      object-fit: contain;
+      animation: bounce 0.9s ease-in-out infinite;
+      z-index: 1;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-0.4rem); }
+    }
+    .dialog-caption {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 500;
+      opacity: 0.42;
+    }
+    .dialog-fallback { display: none; }
+    .dialog-fallback.is-visible { display: block; }
+    .dialog-fallback h2 {
+      margin: 0 0 var(--space-2);
+      font-size: 1.125rem;
+      font-weight: 650;
+    }
+    .dialog-fallback p {
+      margin: 0 0 var(--space-4);
+      color: var(--color-on-variant);
+      font-size: 0.875rem;
+    }
+    .dialog-fallback .actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .dialog-fallback .btn { width: 100%; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="top" aria-hidden="true"></div>
+
+  <header class="top-bar" id="top-bar">
+    <div class="page">
+      <a class="brand" href="#top">
+        <img src="images/gray-turtle.png" width="28" height="28" alt="" />
+        GradeScoop
+      </a>
+      <div class="nav-end">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#screens">Screens</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#get">Get</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-filled btn-sm" href="#get">Get app</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="banner">
+        <img
+          src="images/banner.png"
+          width="2400"
+          height="1260"
+          alt="GradeScoop: GPA Tracking made easy"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">
+          Supported by <a href="https://www.uniphora.com/" target="_blank">Project Uniphora</a>
+        </p>
+        <h1 id="hero-title">Offline GPA tracking for university</h1>
+        <p class="lede">
+          University GPA, nested assessments, and What-If mode. Everything stays yours only.
+        </p>
+        <div class="actions">
+          <button
+            type="button"
+            class="btn btn-filled"
+            data-obtainium-trigger
+            aria-haspopup="dialog"
+            aria-controls="obtainium-dialog"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            Obtainium
+          </button>
+          <a
+            class="btn btn-outlined gh-inline"
+            href="https://github.com/uniphora/gradescoop/releases/latest"
+          >
+            <svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            APK on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="screens" aria-labelledby="screens-title">
+      <div class="section-head">
+        <h2 id="screens-title">Inside the app</h2>
+        <p>Dashboard, What-If planner, course detail, and appearance built with Material Design 3.</p>
+      </div>
+      <div class="shots">
+        <img
+          src="images/screenshots.png"
+          width="2400"
+          height="1260"
+          alt="GradeScoop screens on five phones"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <p class="shots-caption">Android 8.0+ · Offline-first · EN / 中文（香港） / 한국어 / 日本語</p>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="section-head">
+        <h2 id="features-title">Built for real GPA work</h2>
+        <p>Plan semesters and nest assessments without a cloud account.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="bubble" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+          </div>
+          <div>
+            <h3>University GPA</h3>
+            <p>CGPA, SGPA, year GPA, and honours-style targets.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="bubble" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3h7zM7 9H4V5h3v4zm10 6h3v4h-3v-4zm0-10h3v4h-3V5z"/></svg>
+          </div>
+          <div>
+            <h3>Nested assessments</h3>
+            <p>Weighted exams, quizzes, projects, and sub-parts.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="bubble" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6zm-6 4h2V3H9v6z"/></svg>
+          </div>
+          <div>
+            <h3>What-If mode</h3>
+            <p>Try scores before you commit them to real logs.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="bubble" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
+          </div>
+          <div>
+            <h3>Projector</h3>
+            <p>Reverse-plan remaining credits and share a clean summary.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="bubble" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M16.66 4.52l2.83 2.83-2.83 2.83-2.83-2.83 2.83-2.83M9 5v4H5V5h4m10 6v4h-4v-4h4M9 15v4H5v-4h4M16.66 1.69L11 7.34 16.66 13l5.66-5.66L16.66 1.69zM3 3v8h8V3H3zm10 10v8h8v-8h-8zM3 13v8h8v-8H3z"/></svg>
+          </div>
+          <div>
+            <h3 class="gray-title">
+              <img src="images/gray-turtle.png" width="18" height="18" alt="" aria-hidden="true" />
+              Gray &amp; widgets
+            </h3>
+            <p>Home-screen widgets with tips from Gray.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="bubble" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
+          </div>
+          <div>
+            <h3>Private by design</h3>
+            <p>Full features, completely free, with no account or internet.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="panel panel-primary">
+        <h2 id="privacy-title">Private by design</h2>
+        <p>Full features, completely free, with no account or internet. Your academic life stays on the device you hold.</p>
+        <ul>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Grades and courses are stored locally
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Optional OCR only downloads a small on-device model when you use it
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="get" aria-labelledby="get-title">
+      <div class="panel panel-surface">
+        <h2 id="get-title">Get GradeScoop</h2>
+        <p>
+          Use Obtainium to follow
+          <a href="https://github.com/uniphora/gradescoop/releases">GitHub Releases</a>,
+          or install the APK once.
+        </p>
+        <div class="actions">
+          <button
+            type="button"
+            class="btn btn-filled"
+            data-obtainium-trigger
+            aria-haspopup="dialog"
+            aria-controls="obtainium-dialog"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            Open in Obtainium
+          </button>
+          <a class="btn btn-tonal" href="https://github.com/uniphora/gradescoop/releases/latest">
+            Download APK
+          </a>
+          <a class="btn btn-text gh-inline" href="https://github.com/uniphora/gradescoop">
+            <svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            Source
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="images/gray-turtle.png" width="32" height="32" alt="" />
+        <div>
+          <strong>GradeScoop</strong>
+          <p>
+            Offline Android GPA companion.
+            Supported by <a href="https://www.uniphora.com/" target="_blank">Project Uniphora</a>.
+          </p>
+          <div class="badge-row" style="margin-top: 12px;">
+            <a href="?obtainium=1" data-obtainium-trigger aria-haspopup="dialog" aria-controls="obtainium-dialog">
+              <img src="images/badge_obtainium.png" width="242" height="72" alt="Get it on Obtainium" />
+            </a>
+            <a href="https://github.com/uniphora/gradescoop/releases/latest">
+              <img src="images/badge_github.png" width="242" height="72" alt="Get it on GitHub" />
+            </a>
+          </div>
+        </div>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a class="gh-inline" href="https://github.com/uniphora/gradescoop"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Source</a></li>
+          <li><a href="https://github.com/uniphora/gradescoop/releases">Releases</a></li>
+          <li><a href="https://www.uniphora.com/" target="_blank">Uniphora</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="obtainium-dialog" closedby="any" aria-labelledby="obtainium-title" aria-describedby="obtainium-caption">
+    <div class="dialog-body">
+      <form method="dialog" class="dialog-close">
+        <button class="icon-btn" value="cancel" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </form>
+
+      <div class="dialog-loading" id="obtainium-loading" role="status" aria-live="polite">
+        <div class="spinner-wrap">
+          <div class="spinner-ring" aria-hidden="true"></div>
+          <img class="spinner-gray" src="images/gray-turtle.png" width="48" height="48" alt="" aria-hidden="true" />
+        </div>
+        <p class="dialog-caption" id="obtainium-caption">Opening Obtainium…</p>
+      </div>
+
+      <div class="dialog-fallback" id="obtainium-fallback">
+        <h2 id="obtainium-title">Install Obtainium first?</h2>
+        <p id="obtainium-fallback-text">
+          Nothing opened. Obtainium may not be installed, or this browser blocked the app link.
+        </p>
+        <div class="badge-row badge-row-modal">
+          <a href="https://github.com/uniphora/gradescoop/releases/latest">
+            <img src="images/badge_github.png" width="242" height="72" alt="Get it on GitHub" />
+          </a>
+        </div>
+        <div class="actions" style="margin-top: 12px; justify-content: center;">
+          <a
+            class="btn btn-text"
+            href="https://github.com/ImranR98/Obtainium/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Obtainium
+          </a>
+          <button type="button" class="btn btn-text" id="obtainium-retry">Try again</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const APP = {
+        id: "com.uniphora.gradescoop",
+        url: "https://github.com/uniphora/gradescoop",
+        author: "uniphora",
+        name: "GradeScoop",
+      };
+
+      const dialog = document.getElementById("obtainium-dialog");
+      const loading = document.getElementById("obtainium-loading");
+      const caption = document.getElementById("obtainium-caption");
+      const fallback = document.getElementById("obtainium-fallback");
+      const retryBtn = document.getElementById("obtainium-retry");
+      const closeBtn = dialog.querySelector(".icon-btn");
+      const topBar = document.getElementById("top-bar");
+      const triggers = document.querySelectorAll("[data-obtainium-trigger]");
+
+      const obtainiumUri = () =>
+        "obtainium://app/" + encodeURIComponent(JSON.stringify(APP));
+
+      let handoffLikely = false;
+      let hintTimers = [];
+
+      new IntersectionObserver(
+        ([entry]) => topBar.classList.toggle("is-elevated", !entry.isIntersecting),
+        { threshold: [0] }
+      ).observe(document.getElementById("top"));
+
+      const clearHintTimers = () => {
+        for (const id of hintTimers) window.clearTimeout(id);
+        hintTimers = [];
+      };
+
+      const markHandoff = () => { handoffLikely = true; };
+      window.addEventListener("pagehide", markHandoff);
+      window.addEventListener("blur", markHandoff);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") markHandoff();
+      });
+
+      const setQueryFlag = (on) => {
+        const url = new URL(window.location.href);
+        if (on) url.searchParams.set("obtainium", "1");
+        else url.searchParams.delete("obtainium");
+        history.replaceState(null, "", url);
+      };
+
+      const tryOpenObtainium = () => {
+        const uri = obtainiumUri();
+        const iframe = document.createElement("iframe");
+        iframe.style.display = "none";
+        iframe.setAttribute("aria-hidden", "true");
+        iframe.tabIndex = -1;
+        iframe.src = uri;
+        document.body.appendChild(iframe);
+        window.setTimeout(() => iframe.remove(), 2500);
+        window.setTimeout(() => { window.location.href = uri; }, 120);
+      };
+
+      const showLoading = () => {
+        loading.classList.remove("is-hidden");
+        fallback.classList.remove("is-visible");
+        caption.textContent = "Opening Obtainium…";
+        handoffLikely = false;
+      };
+
+      const showFallback = (message) => {
+        loading.classList.add("is-hidden");
+        fallback.classList.add("is-visible");
+        if (message) document.getElementById("obtainium-fallback-text").textContent = message;
+        retryBtn?.focus({ preventScroll: true });
+      };
+
+      const beginHandoff = () => {
+        clearHintTimers();
+        showLoading();
+        tryOpenObtainium();
+        hintTimers.push(window.setTimeout(() => {
+          if (!handoffLikely) caption.textContent = "Still waiting…";
+        }, 1800));
+        hintTimers.push(window.setTimeout(() => {
+          showFallback(
+            handoffLikely
+              ? "If Obtainium didn’t open, install it from GitHub or download the APK."
+              : "Nothing opened. Obtainium may not be installed, or this browser blocked the app link."
+          );
+        }, 3200));
+      };
+
+      const openObtainiumDialog = () => {
+        if (typeof dialog.showModal !== "function") {
+          window.location.href = obtainiumUri();
+          return;
+        }
+        if (!dialog.open) {
+          dialog.showModal();
+          closeBtn?.focus({ preventScroll: true });
+        }
+        setQueryFlag(true);
+        beginHandoff();
+      };
+
+      for (const el of triggers) {
+        el.addEventListener("click", (event) => {
+          event.preventDefault();
+          openObtainiumDialog();
+        });
+      }
+
+      dialog.addEventListener("close", () => {
+        clearHintTimers();
+        setQueryFlag(false);
+        showLoading();
+      });
+
+      retryBtn?.addEventListener("click", () => {
+        clearHintTimers();
+        showLoading();
+        caption.textContent = "Trying again…";
+        tryOpenObtainium();
+        hintTimers.push(window.setTimeout(() => {
+          if (!handoffLikely) {
+            showFallback("Still nothing. Install Obtainium from GitHub first, then try again.");
+          }
+        }, 2800));
+      });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        dialog.addEventListener("click", (event) => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          const inBox =
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width;
+          if (!inBox) dialog.close();
+        });
+      }
+
+      const params = new URL(window.location.href).searchParams;
+      if (params.has("obtainium") && params.get("obtainium") !== "0") {
+        openObtainiumDialog();
+      }
+    })();
+  </script>
+</body>
+</html>
