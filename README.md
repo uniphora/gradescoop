@@ -17,7 +17,7 @@
 
 <!-- Keep each badge link on one line: GitHub otherwise treats the image as a bare asset and opens the PNG. -->
 <p align="center">
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.uniphora.gradescoop%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Funiphora%2Fgradescoop%22%2C%22author%22%3A%22uniphora%22%2C%22name%22%3A%22GradeScoop%22%7D"><img src="docs/images/badge_obtainium.png" alt="Get it on Obtainium" height="40" /></a>&nbsp;&nbsp;<a href="https://github.com/uniphora/gradescoop/releases"><img src="docs/images/badge_github.png" alt="Get it on GitHub" height="40" /></a>
+  <a href="https://uniphora.github.io/gradescoop/?obtainium=1"><img src="docs/images/badge_obtainium.png" alt="Get it on Obtainium" height="40" /></a>&nbsp;&nbsp;<a href="https://github.com/uniphora/gradescoop/releases"><img src="docs/images/badge_github.png" alt="Get it on GitHub" height="40" /></a>
 </p>
 
 GradeScoop is an Android GPA companion from [Project Uniphora](https://www.uniphora.com/). Track courses and assessments, see where you stand, and plan what you still need — without sending your academic life to the cloud.
@@ -40,7 +40,7 @@ GradeScoop is an Android GPA companion from [Project Uniphora](https://www.uniph
 ### Obtainium (recommended)
 
 <p align="center">
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.uniphora.gradescoop%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Funiphora%2Fgradescoop%22%2C%22author%22%3A%22uniphora%22%2C%22name%22%3A%22GradeScoop%22%7D"><img src="docs/images/badge_obtainium.png" alt="Get it on Obtainium" height="40" /></a>&nbsp;&nbsp;<a href="https://github.com/uniphora/gradescoop/releases"><img src="docs/images/badge_github.png" alt="Get it on GitHub" height="40" /></a>
+  <a href="https://uniphora.github.io/gradescoop/?obtainium=1"><img src="docs/images/badge_obtainium.png" alt="Get it on Obtainium" height="40" /></a>&nbsp;&nbsp;<a href="https://github.com/uniphora/gradescoop/releases"><img src="docs/images/badge_github.png" alt="Get it on GitHub" height="40" /></a>
 </p>
 
 Tap the Obtainium badge on your phone with [Obtainium](https://github.com/ImranR98/Obtainium) installed — it tracks [GitHub Releases](https://github.com/uniphora/gradescoop/releases) and keeps GradeScoop up to date for you. Prefer a direct download? Use the GitHub badge (or the steps below).
