@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@mipmap/ic_launcher_christmas,@mipmap/ic_launcher_christmas_round,@mipmap/ic_launcher_halloween,@mipmap/ic_launcher_halloween_round,@mipmap/ic_launcher_valentine,@mipmap/ic_launcher_valentine_round,@mipmap/ic_launcher_gpa_low,@mipmap/ic_launcher_gpa_low_round,@mipmap/ic_launcher_gpa_critical,@mipmap/ic_launcher_gpa_critical_round,@drawable/ic_launcher_christmas_*,@drawable/ic_launcher_halloween_*,@drawable/ic_launcher_valentine_*,@drawable/ic_launcher_gpa_low_*,@drawable/ic_launcher_gpa_critical_*,@drawable/ic_launcher_monochrome" />

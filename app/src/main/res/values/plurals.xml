@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gray_line_on_target">
+        <item quantity="one">%1$d course is on track for its target. Great discipline!</item>
+        <item quantity="other">%1$d courses are on track for their targets. Great discipline!</item>
+    </plurals>
+    <plurals name="gray_line_trending_b">
+        <item quantity="one">%1$d course is trending at B or better. Keep that momentum!</item>
+        <item quantity="other">%1$d courses are trending at B or better. Keep that momentum!</item>
+    </plurals>
+    <plurals name="gray_line_upcoming">
+        <item quantity="one">%1$d assessment coming up. Prep a little each day. You\'ve got this!</item>
+        <item quantity="other">%1$d assessments coming up. Prep a little each day. You\'ve got this!</item>
+    </plurals>
+
+    <plurals name="label_sub_count">
+        <item quantity="one">%1$d sub</item>
+        <item quantity="other">%1$d subs</item>
+    </plurals>
+</resources>

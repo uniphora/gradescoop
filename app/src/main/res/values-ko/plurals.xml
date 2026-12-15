@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gray_line_on_target">
+        <item quantity="other">%1$d개 과목이 목표에 도달했어요. 멋져!</item>
+    </plurals>
+    <plurals name="gray_line_trending_b">
+        <item quantity="other">%1$d개 과목이 B 이상 예상. 그 기세 유지!</item>
+    </plurals>
+    <plurals name="gray_line_upcoming">
+        <item quantity="other">앞으로 평가 %1$d개. 조금씩 준비하자. 할 수 있어!</item>
+    </plurals>
+    <plurals name="label_sub_count">
+        <item quantity="other">하위 %1$d</item>
+    </plurals>
+</resources>

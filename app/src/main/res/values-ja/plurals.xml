@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gray_line_on_target">
+        <item quantity="other">%1$d 科目が目標に到達しています。立派！</item>
+    </plurals>
+    <plurals name="gray_line_trending_b">
+        <item quantity="other">%1$d 科目がB以上の見込み。その勢い！</item>
+    </plurals>
+    <plurals name="gray_line_upcoming">
+        <item quantity="other">これから %1$d 件の評価。少しずつ準備。君ならできる！</item>
+    </plurals>
+    <plurals name="label_sub_count">
+        <item quantity="other">サブ %1$d</item>
+    </plurals>
+</resources>
