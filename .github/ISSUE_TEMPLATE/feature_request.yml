@@ -1,0 +1,57 @@
+name: Feature request
+description: Suggest an improvement or new capability.
+title: "[Feature]: "
+labels: ["enhancement", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GradeScoop aims to stay offline-first and private. Ideas that fit that model are especially welcome.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What gap or friction are you trying to solve?
+      placeholder: I'm always frustrated when…
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like GradeScoop to do?
+      placeholder: Describe the feature…
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches or workarounds you already tried.
+      placeholder: Optional
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - GPA / grades
+        - Assessments / nesting
+        - What-If / Projector
+        - Widgets / Gray
+        - Appearance / accessibility
+        - Languages / i18n
+        - OCR / import
+        - Privacy / offline
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      placeholder: Mockups, examples from your uni system, etc. (optional)

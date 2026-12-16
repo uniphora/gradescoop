@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GradeScoop website
+    url: https://uniphora.github.io/gradescoop/
+    about: Product page, Obtainium / APK download links.
+  - name: Project Uniphora
+    url: https://www.uniphora.com/
+    about: About the project that supports GradeScoop.
+  - name: Latest release
+    url: https://github.com/uniphora/gradescoop/releases/latest
+    about: Download the current signed APK and release notes.
