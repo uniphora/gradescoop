@@ -34,6 +34,7 @@ google-services.json
 *.md
 !README.md
 !LICENSE.md
+!.github/**/*.md
 
 /dist/
 
